@@ -4,15 +4,202 @@
   | default @import url()
   |============================
 */
-/* Common styles */
 @import url('./reset.css');
 @import url('./base.css');
-@import url('./container.css');
-@import url('./animations.css');
 
-/* Sections style */
-@import url('./header.css');
-@import url('./vite-promo.css');
-@import url('./badges.css');
-@import url('./back-link.css');
-@import url('./footer.css');
+:root {
+  --blue: #4e75ff;
+  --blue-hover: #2b63ff;
+  --text: #2e2f42;
+  --muted: #808080;
+  --border: #808080;
+  --bg: #f5f5f5;
+  --white: #ffffff;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.container {
+  max-width: 1128px;
+  margin: 0 auto;
+  padding: 36px 16px;
+}
+
+/* Search form */
+.form {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+.form-input {
+  width: 272px;
+  padding: 8px 16px;
+
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  outline: none;
+
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+}
+
+.form-input::placeholder {
+  color: var(--muted);
+}
+
+.form-input:hover {
+  border-color: #000000;
+}
+
+.form-input:focus {
+  border-color: var(--blue);
+}
+
+.form-btn {
+  width: 91px;
+  height: 40px;
+  padding: 8px 16px;
+
+  border: none;
+  border-radius: 8px;
+  background: var(--blue);
+  color: var(--white);
+
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.5;
+
+  cursor: pointer;
+  transition: background-color 250ms ease;
+}
+
+.form-btn:hover,
+.form-btn:focus {
+  background: var(--blue-hover);
+}
+
+/* Gallery grid */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 360px); /* 3 по горизонталі */
+  gap: 24px;
+  justify-content: center;
+
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.gallery-item {
+  width: 360px;
+  border: 1px solid #808080;
+  background: var(--white);
+  overflow: hidden;
+}
+
+.gallery-link {
+  display: block;
+}
+
+.gallery-img {
+  display: block;
+  width: 360px;
+  height: 200px;
+  object-fit: cover;
+}
+
+/* Info row under image */
+.gallery-info {
+  display: flex;
+  justify-content: space-around;
+  padding: 4px 8px;
+}
+
+.gallery-info-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.gallery-info-label {
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1.33;
+}
+
+.gallery-info-value {
+  font-size: 12px;
+  line-height: 1.33;
+}
+
+/* Load more button */
+.load-more {
+  width: 125px;
+  height: 40px;
+
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: none;
+
+  background: #4e75ff;
+  color: #ffffff;
+
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+
+  margin: 32px auto;
+  display: block;
+  cursor: pointer;
+}
+
+/* Loader */
+.loading-text {
+  width: 256px;
+  height: 24px;
+
+  margin: 16px auto; /* по центру */
+  text-align: center;
+
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  color: #2e2f42;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+.loader {
+  width: 48px;
+  height: 48px;
+  border: 5px solid #ffffff;
+  border-bottom-color: #ff3d00;
+  border-radius: 50%;
+  box-sizing: border-box;
+  animation: rotation 1s linear infinite;
+
+  margin: 16px auto 0;
+}
+
+@keyframes rotation {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
